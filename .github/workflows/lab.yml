@@ -1,0 +1,39 @@
+name: lab
+on: [push, workflow_dispatch]
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -v
+      - run: shellcheck -S error -s bash lab/*.sh lab/scenarios/*.sh
+  lab:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        domain: [compute, network, paas, security]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends frr conntrack haproxy nginx-light tcpdump socat lsof iptables iputils-ping
+          sudo systemctl stop frr nginx haproxy || true
+      - name: Create Kubernetes cluster
+        if: matrix.domain == 'paas'
+        run: |
+          kind version
+          sudo kind create cluster --wait 120s
+          sudo docker pull -q python:3.12-alpine
+          sudo kind load docker-image python:3.12-alpine
+      - name: Run scenarios
+        run: sudo lab/run.sh $(ls lab/scenarios | grep '^${{ matrix.domain }}' | sed 's/\.sh$//')
+      - name: Summary
+        if: always()
+        run: |
+          { echo '| Scenario | Result | Triage found | Time to diagnose |'; echo '|---|---|---|---|'
+            cat out/*/result.tsv | sed 's/\t/ | /g; s/^/| /; s/$/ |/'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'evidence-${{ matrix.domain }}', path: out}
