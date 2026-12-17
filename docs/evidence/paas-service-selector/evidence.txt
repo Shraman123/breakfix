@@ -1,0 +1,10 @@
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE   LABELS
+deployment.apps/api   1/1     1            1           12s   <none>
+
+NAME                       READY   STATUS    RESTARTS   AGE   LABELS
+pod/api-75b8b96465-w6zjm   1/1     Running   0          12s   app=api,pod-template-hash=75b8b96465
+pod/web                    1/1     Running   0          12s   app=web
+NAME   TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+api    ClusterIP   10.96.225.97   <none>        80/TCP    12s   app=api-v2
+NAME        ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+api-lgmxc   IPv4          <unset>   <unset>     12s

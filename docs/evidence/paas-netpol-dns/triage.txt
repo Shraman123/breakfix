@@ -1,0 +1,3 @@
+[CAUSE] netpol-blocks-dns: NetworkPolicy web-egress blocks DNS for pod web
+  evidence: egress is restricted and no rule allows port 53
+  next:     Allow UDP and TCP 53 to kube-dns

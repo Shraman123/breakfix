@@ -1,0 +1,6 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop0       60M   88K   55M   1% /mnt/lab-inodes
+Filesystem     Inodes IUsed IFree IUse% Mounted on
+/dev/loop0       2048  2048     0  100% /mnt/lab-inodes
+1 files in /mnt/lab-inodes/lost+found/
+2037 files in /mnt/lab-inodes/sessions/

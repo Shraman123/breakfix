@@ -1,0 +1,6 @@
+[CAUSE] ipsec-proposal-mismatch: gw-a: the peers share no IKE/ESP cipher proposal
+  evidence: log: NO_PROPOSAL_CHOSEN; received IKE:AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024; configured IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+  next:     Set the same encryption, integrity and DH group on both ends
+[CAUSE] ipsec-proposal-mismatch: gw-b: the peers share no IKE/ESP cipher proposal
+  evidence: log: NO_PROPOSAL_CHOSEN; received IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048; configured IKE:AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024
+  next:     Set the same encryption, integrity and DH group on both ends

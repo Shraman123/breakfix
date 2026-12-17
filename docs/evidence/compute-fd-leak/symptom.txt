@@ -1,0 +1,3 @@
+$ customer check
+curl: (52) Empty reply from server
+exit 52

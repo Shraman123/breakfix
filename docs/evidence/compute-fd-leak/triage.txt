@@ -1,0 +1,6 @@
+[CAUSE] fd-exhaustion: python3 (pid 3295) has used up its open-file limit
+  evidence: 63 descriptors open, soft limit 64
+  next:     List /proc/PID/fd to see what is leaking; restart to restore service, then fix the leak
+[SYMPTOM] curl-52: http://127.0.0.1:8090/ fails from this host
+  evidence: curl: (52) Empty reply from server
+  next:     See the cause findings

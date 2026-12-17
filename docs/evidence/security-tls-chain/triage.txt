@@ -1,0 +1,11 @@
+[CAUSE] tls-missing-intermediate: The server sends its own certificate but not the intermediate CA
+  evidence: openssl: code 21 (unable to verify the first certificate); certificates sent: 1
+  next:     Install the full chain (leaf, then intermediate) and reload the server
+[SYMPTOM] tls-untrusted: https://shop.lab:8443/ fails from this host
+  evidence: curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+  next:     See the cause findings

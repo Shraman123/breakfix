@@ -1,0 +1,4 @@
+$ customer check
+wget: bad address 'api'
+command terminated with exit code 1
+exit 1

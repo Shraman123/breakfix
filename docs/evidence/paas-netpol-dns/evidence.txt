@@ -1,0 +1,17 @@
+by pod IP: works
+;; connection timed out; no servers could be reached
+
+command terminated with exit code 1
+Name:         web-egress
+Namespace:    shop
+Created on:   2026-12-17 08:50:35 +0000 UTC
+Labels:       <none>
+Annotations:  <none>
+Spec:
+  PodSelector:     app=web
+  Not affecting ingress traffic
+  Allowing egress traffic:
+    To Port: 8000/TCP
+    To:
+      PodSelector: app=api
+  Policy Types: Egress

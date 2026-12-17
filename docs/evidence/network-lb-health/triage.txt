@@ -1,0 +1,6 @@
+[CAUSE] lb-health-check-mismatch: Load balancer marked every server in 'app' down, yet they answer HTTP: the health check itself is wrong
+  evidence: health check result: L7STS/404
+  next:     Request the health path by hand and correct it
+[SYMPTOM] http-503: http://127.0.0.1:8080/ fails from this host
+  evidence: HTTP 503
+  next:     See the cause findings

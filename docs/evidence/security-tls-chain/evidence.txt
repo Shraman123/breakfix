@@ -1,0 +1,16 @@
+depth=0 CN = shop.lab
+verify error:num=20:unable to get local issuer certificate
+verify return:1
+depth=0 CN = shop.lab
+verify error:num=21:unable to verify the first certificate
+verify return:1
+depth=0 CN = shop.lab
+verify return:1
+ 0 s:CN = shop.lab
+   i:CN = Lab Issuing CA
+Verification error: unable to verify the first certificate
+Verify return code: 21 (unable to verify the first certificate)
+subject=CN = shop.lab
+issuer=CN = Lab Issuing CA
+notBefore=Dec 17 08:50:51 2026 GMT
+notAfter=Jan 16 08:50:51 2027 GMT

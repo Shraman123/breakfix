@@ -1,0 +1,3 @@
+[CAUSE] deleted-open-file: /mnt/lab-logs is full, but its space is held by a file already deleted
+  evidence: pid 3099 still holds /mnt/lab-logs/app.log (54 MiB, deleted); df: 99%
+  next:     Restart or signal that process to reopen its log; fix log rotation

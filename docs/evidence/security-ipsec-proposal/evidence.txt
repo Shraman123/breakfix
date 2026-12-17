@@ -1,0 +1,97 @@
+        site:   local:  [172.30.0.2] uses pre-shared key authentication
+        site:   remote: [172.30.0.3] uses pre-shared key authentication
+        site:   child:  10.1.0.1/32 === 10.2.0.1/32 TUNNEL, dpdaction=start
+Security Associations (0 up, 0 connecting):
+  none
+## gw-a
+charon (10) started after 20 ms
+05[CFG] received stroke: add connection 'site'
+05[CFG] conn site
+05[CFG]   left=172.30.0.2
+05[CFG]   leftsubnet=10.1.0.1/32
+05[CFG]   leftauth=psk
+05[CFG]   right=172.30.0.3
+05[CFG]   rightsubnet=10.2.0.1/32
+05[CFG]   rightauth=psk
+05[CFG]   ike=aes256-sha256-modp2048!
+05[CFG]   esp=aes256-sha256!
+05[CFG]   dpddelay=30
+05[CFG]   dpdtimeout=150
+05[CFG]   dpdaction=3
+05[CFG]   closeaction=3
+05[CFG]   sha256_96=no
+05[CFG]   mediation=no
+05[CFG]   keyexchange=ikev2
+05[CFG] added configuration 'site'
+07[CFG] received stroke: initiate 'site'
+07[IKE] initiating IKE_SA site[1] to 172.30.0.3
+07[CFG] configured proposals: IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+07[CFG] sending supported signature hash algorithms: sha256 sha384 sha512
+07[ENC] generating IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) ]
+07[NET] sending packet: from 172.30.0.2[500] to 172.30.0.3[500] (462 bytes)
+09[NET] received packet: from 172.30.0.3[500] to 172.30.0.2[500] (36 bytes)
+09[ENC] parsed IKE_SA_INIT response 0 [ N(NO_PROP) ]
+09[IKE] received NO_PROPOSAL_CHOSEN notify error
+09[CFG] configured proposals: IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+10[NET] received packet: from 172.30.0.3[500] to 172.30.0.2[500] (334 bytes)
+10[ENC] parsed IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) ]
+10[CFG] looking for an IKEv2 config for 172.30.0.2...172.30.0.3
+10[CFG]   candidate: 172.30.0.2...172.30.0.3, prio 3100
+10[CFG] found matching ike config: 172.30.0.2...172.30.0.3 with prio 3100
+10[IKE] 172.30.0.3 is initiating an IKE_SA
+10[CFG] selecting proposal:
+10[CFG]   no acceptable ENCRYPTION_ALGORITHM found
+10[CFG] received proposals: IKE:AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024
+10[CFG] configured proposals: IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+10[CFG] looking for IKEv2 configs for 172.30.0.2...172.30.0.3
+10[CFG]   candidate: 172.30.0.2...172.30.0.3, prio 3100
+10[CFG] received supported signature hash algorithms: sha256 sha384 sha512
+10[IKE] received proposals unacceptable
+10[ENC] generating IKE_SA_INIT response 0 [ N(NO_PROP) ]
+10[NET] sending packet: from 172.30.0.2[500] to 172.30.0.3[500] (36 bytes)
+## gw-b
+05[CFG] conn site
+05[CFG]   left=172.30.0.3
+05[CFG]   leftsubnet=10.2.0.1/32
+05[CFG]   leftauth=psk
+05[CFG]   right=172.30.0.2
+05[CFG]   rightsubnet=10.1.0.1/32
+05[CFG]   rightauth=psk
+05[CFG]   ike=aes128-sha1-modp1024!
+05[CFG]   esp=aes256-sha256!
+05[CFG]   dpddelay=30
+05[CFG]   dpdtimeout=150
+05[CFG]   dpdaction=3
+05[CFG]   closeaction=3
+05[CFG]   sha256_96=no
+05[CFG]   mediation=no
+05[CFG]   keyexchange=ikev2
+05[CFG] added configuration 'site'
+07[CFG] received stroke: initiate 'site'
+07[IKE] initiating IKE_SA site[1] to 172.30.0.2
+07[CFG] configured proposals: IKE:AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024
+07[CFG] sending supported signature hash algorithms: sha256 sha384 sha512
+07[ENC] generating IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) ]
+07[NET] sending packet: from 172.30.0.3[500] to 172.30.0.2[500] (334 bytes)
+08[NET] received packet: from 172.30.0.2[500] to 172.30.0.3[500] (462 bytes)
+08[ENC] parsed IKE_SA_INIT request 0 [ SA KE No N(NATD_S_IP) N(NATD_D_IP) N(FRAG_SUP) N(HASH_ALG) N(REDIR_SUP) ]
+08[CFG] looking for an IKEv2 config for 172.30.0.3...172.30.0.2
+08[CFG]   candidate: 172.30.0.3...172.30.0.2, prio 3100
+08[CFG] found matching ike config: 172.30.0.3...172.30.0.2 with prio 3100
+08[IKE] 172.30.0.2 is initiating an IKE_SA
+08[CFG] selecting proposal:
+08[CFG]   no acceptable ENCRYPTION_ALGORITHM found
+08[CFG] received proposals: IKE:AES_CBC_256/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_2048
+08[CFG] configured proposals: IKE:AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024
+08[CFG] looking for IKEv2 configs for 172.30.0.3...172.30.0.2
+08[CFG]   candidate: 172.30.0.3...172.30.0.2, prio 3100
+08[CFG] received supported signature hash algorithms: sha256 sha384 sha512
+08[IKE] received proposals unacceptable
+08[ENC] generating IKE_SA_INIT response 0 [ N(NO_PROP) ]
+08[NET] sending packet: from 172.30.0.3[500] to 172.30.0.2[500] (36 bytes)
+10[IKE] retransmit 1 of request with message ID 0
+10[NET] sending packet: from 172.30.0.3[500] to 172.30.0.2[500] (334 bytes)
+09[NET] received packet: from 172.30.0.2[500] to 172.30.0.3[500] (36 bytes)
+09[ENC] parsed IKE_SA_INIT response 0 [ N(NO_PROP) ]
+09[IKE] received NO_PROPOSAL_CHOSEN notify error
+09[CFG] configured proposals: IKE:AES_CBC_128/HMAC_SHA1_96/PRF_HMAC_SHA1/MODP_1024

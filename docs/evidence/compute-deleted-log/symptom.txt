@@ -1,0 +1,3 @@
+$ customer check
+dd: error writing '/mnt/lab-logs/probe': No space left on device
+exit 1

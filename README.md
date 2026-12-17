@@ -29,7 +29,7 @@ Worked tickets, with the customer reply for each: [docs/CASES.md](docs/CASES.md)
 3. Triage names the expected cause, and only that cause.
 4. After the fix, the customer check succeeds and triage is quiet again.
 
-Symptoms, triage output, command output and packet captures (`.pcap`) are uploaded as artifacts of each [workflow run](../../actions).
+Output from a full passing run, including packet captures, is in [docs/evidence](docs/evidence). Every [workflow run](../../actions) uploads its own.
 
 ## The triage tool
 

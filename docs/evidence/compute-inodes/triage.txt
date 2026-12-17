@@ -1,0 +1,3 @@
+[CAUSE] inode-exhaustion: /mnt/lab-inodes has no free inodes, so no new file can be created
+  evidence: df -i: 100% inodes used; df: 1% blocks used
+  next:     Find the directory with the most files, clear or expire them, and alert on inode use

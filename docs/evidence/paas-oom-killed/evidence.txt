@@ -1,0 +1,25 @@
+NAME                  READY   STATUS      RESTARTS      AGE
+api-9cd6774fb-68qwq   0/1     OOMKilled   2 (17s ago)   20s
+web                   1/1     Running     0             26s
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Thu, 17 Dec 2026 08:51:23 +0000
+      Finished:     Thu, 17 Dec 2026 08:51:24 +0000
+    Ready:          False
+    Restart Count:  2
+    Limits:
+      memory:  64Mi
+    Requests:
+      memory:     64Mi
+    Readiness:    http-get http://:8000/ delay=0s timeout=1s period=2s successThreshold=1 failureThreshold=3
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-jtc6j (ro)
+Conditions:
+20s         Normal    Scheduled           pod/api-9cd6774fb-68qwq     Successfully assigned shop/api-9cd6774fb-68qwq to kind-control-plane
+6s          Warning   Unhealthy           pod/api-9cd6774fb-68qwq     Readiness probe failed: Get "http://10.244.0.9:8000/": dial tcp 10.244.0.9:8000: connect: connection refused
+6s          Normal    Started             pod/api-9cd6774fb-68qwq     Container started
+6s          Normal    Created             pod/api-9cd6774fb-68qwq     Container created
+6s          Normal    Pulled              pod/api-9cd6774fb-68qwq     Container image "python:3.12-alpine" already present on machine and can be accessed by the pod
+5s          Warning   BackOff             pod/api-9cd6774fb-68qwq     Back-off restarting failed container api in pod api-9cd6774fb-68qwq_shop(19a3e311-52d2-49df-b955-760c16329bc1)

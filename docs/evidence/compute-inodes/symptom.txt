@@ -1,0 +1,3 @@
+$ customer check
+lab/scenarios/compute-inodes.sh: line 4: /mnt/lab-inodes/upload.3075: No space left on device
+exit 1

@@ -1,0 +1,6 @@
+[CAUSE] nat-missing-snat: r1 forwards private addresses to the internet without source NAT
+  evidence: conntrack: 10.0.1.2 -> 203.0.113.10 [UNREPLIED], replies would go to 10.0.1.2
+  next:     Restore the SNAT/MASQUERADE rule for the outside interface
+[SYMPTOM] timeout: http://203.0.113.10/ fails from client
+  evidence: curl: (28) Connection timed out after 6002 milliseconds
+  next:     See the cause findings

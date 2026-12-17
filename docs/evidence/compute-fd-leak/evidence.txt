@@ -1,0 +1,9 @@
+active
+Max open files            64                   64                   files     
+     59 /etc/hostname
+      2 socket:[22233]
+      1 socket:[21428]
+      1 0
+      1 /dev/null
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8090      0.0.0.0:*          

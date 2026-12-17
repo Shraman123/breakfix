@@ -1,0 +1,6 @@
+[CAUSE] pmtu-blackhole: Packets over 1400 bytes to 10.0.3.2 vanish with no ICMP error
+  evidence: ping -M do: 1400 bytes answered, 1401 bytes lost silently
+  next:     Allow ICMP type 3 code 4 through the firewalls on the path, or clamp TCP MSS
+[SYMPTOM] timeout: http://10.0.3.2/big.bin fails from client
+  evidence: curl: (28) Operation timed out after 6002 milliseconds with 0 out of 2000000 bytes received
+  next:     See the cause findings

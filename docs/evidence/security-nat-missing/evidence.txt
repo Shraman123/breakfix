@@ -1,0 +1,22 @@
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+   25  3724 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+   31  4620 ACCEPT     0    --  r1-lan *       0.0.0.0/0            0.0.0.0/0           
+Chain POSTROUTING (policy ACCEPT 8 packets, 1360 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+conntrack v1.4.8 (conntrack-tools): 12 flow entries have been shown.
+icmp     1 28 src=10.0.1.2 dst=203.0.113.10 type=8 code=0 id=5268 [UNREPLIED] src=203.0.113.10 dst=10.0.1.2 type=0 code=0 id=5268 mark=0 use=1
+tcp      6 91 SYN_SENT src=10.0.1.2 dst=203.0.113.10 sport=50624 dport=80 [UNREPLIED] src=203.0.113.10 dst=10.0.1.2 sport=80 dport=50624 mark=0 use=1
+tcp      6 105 SYN_SENT src=10.0.1.2 dst=203.0.113.10 sport=46218 dport=80 [UNREPLIED] src=203.0.113.10 dst=10.0.1.2 sport=80 dport=46218 mark=0 use=1
+icmp     1 21 src=10.0.1.2 dst=203.0.113.10 type=8 code=0 id=5254 [UNREPLIED] src=203.0.113.10 dst=10.0.1.2 type=0 code=0 id=5254 mark=0 use=1
+tcp      6 95 SYN_SENT src=10.0.1.2 dst=203.0.113.10 sport=50632 dport=80 [UNREPLIED] src=203.0.113.10 dst=10.0.1.2 sport=80 dport=50632 mark=0 use=1
+tcp      6 102 SYN_SENT src=10.0.1.2 dst=203.0.113.10 sport=46210 dport=80 [UNREPLIED] src=203.0.113.10 dst=10.0.1.2 sport=80 dport=46210 mark=0 use=1
+icmp     1 1 src=10.0.1.2 dst=203.0.113.10 type=8 code=0 id=5232 src=203.0.113.10 dst=203.0.113.1 type=0 code=0 id=5232 mark=0 use=1
+tcp      6 91 TIME_WAIT src=10.0.1.2 dst=203.0.113.10 sport=50622 dport=80 src=203.0.113.10 dst=203.0.113.1 sport=80 dport=50622 [ASSURED] mark=0 use=1
+tcp      6 112 SYN_SENT src=10.0.1.2 dst=203.0.113.10 sport=37396 dport=80 [UNREPLIED] src=203.0.113.10 dst=10.0.1.2 sport=80 dport=37396 mark=0 use=1
+tcp      6 99 SYN_SENT src=10.0.1.2 dst=203.0.113.10 sport=50644 dport=80 [UNREPLIED] src=203.0.113.10 dst=10.0.1.2 sport=80 dport=50644 mark=0 use=1
+icmp     1 1 src=10.0.1.2 dst=203.0.113.10 type=8 code=0 id=5233 src=203.0.113.10 dst=203.0.113.1 type=0 code=0 id=5233 mark=0 use=1
+tcp      6 91 TIME_WAIT src=10.0.1.2 dst=203.0.113.10 sport=50610 dport=80 src=203.0.113.10 dst=203.0.113.1 sport=80 dport=50610 [ASSURED] mark=0 use=1
+08:50:42.445541 IP 10.0.1.2.38188 > 203.0.113.10.80: Flags [S], seq 3383707432, win 64240, options [mss 1460,sackOK,TS val 2343728925 ecr 0,nop,wscale 10], length 0
+08:50:43.498968 IP 10.0.1.2.38188 > 203.0.113.10.80: Flags [S], seq 3383707432, win 64240, options [mss 1460,sackOK,TS val 2343729979 ecr 0,nop,wscale 10], length 0
+08:50:44.522865 IP 10.0.1.2.38188 > 203.0.113.10.80: Flags [S], seq 3383707432, win 64240, options [mss 1460,sackOK,TS val 2343731003 ecr 0,nop,wscale 10], length 0

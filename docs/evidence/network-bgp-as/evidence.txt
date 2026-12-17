@@ -1,0 +1,54 @@
+## r1
+
+IPv4 Unicast Summary (VRF default):
+BGP router identifier 1.1.1.1, local AS number 65001 vrf-id 0
+BGP table version 3
+RIB entries 1, using 192 bytes of memory
+Peers 1, using 724 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.2.2        4      65002        12        14        0    0    0 00:00:29         Idle        0 N/A
+
+Total number of neighbors 1
+10.0.1.0/24 dev r1-lan proto kernel scope link src 10.0.1.1 
+10.0.2.0/30 dev r1-wan proto kernel scope link src 10.0.2.1 
+## r2
+
+IPv4 Unicast Summary (VRF default):
+BGP router identifier 2.2.2.2, local AS number 65002 vrf-id 0
+BGP table version 3
+RIB entries 1, using 192 bytes of memory
+Peers 1, using 724 KiB of memory
+
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc
+10.0.2.1        4      65011        11        15        0    0    0 00:00:29         Idle        0 N/A
+
+Total number of neighbors 1
+10.0.2.0/30 dev r2-wan proto kernel scope link src 10.0.2.2 
+10.0.3.0/24 dev r2-lan proto kernel scope link src 10.0.3.1 
+BGP neighbor is 10.0.2.1, remote AS 65011, local AS 65002, external link
+  BGP state = Idle
+    Notifications:          4          0
+  Last reset 00:00:29,  Notification sent (OPEN Message Error/Bad Peer AS)
+  Message received that caused BGP to send a NOTIFICATION:
+08:50:01.349339 IP 10.0.2.1.46636 > 10.0.2.2.179: Flags [S], seq 3631174026, win 64240, options [mss 1460,sackOK,TS val 1599017410 ecr 0,nop,wscale 10], length 0
+08:50:01.349371 IP 10.0.2.2.179 > 10.0.2.1.46636: Flags [S.], seq 1485232320, ack 3631174027, win 65160, options [mss 1460,sackOK,TS val 4147071068 ecr 1599017410,nop,wscale 10], length 0
+08:50:01.349382 IP 10.0.2.1.46636 > 10.0.2.2.179: Flags [.], ack 1, win 63, options [nop,nop,TS val 1599017410 ecr 4147071068], length 0
+08:50:01.349730 IP 10.0.2.2.179 > 10.0.2.1.46636: Flags [P.], seq 1:95, ack 1, win 64, options [nop,nop,TS val 4147071068 ecr 1599017410], length 94: BGP
+08:50:01.349738 IP 10.0.2.1.46636 > 10.0.2.2.179: Flags [.], ack 95, win 63, options [nop,nop,TS val 1599017410 ecr 4147071068], length 0
+08:50:01.350074 IP 10.0.2.2.43196 > 10.0.2.1.179: Flags [S], seq 2223550673, win 64240, options [mss 1460,sackOK,TS val 1993309254 ecr 0,nop,wscale 10], length 0
+08:50:01.350082 IP 10.0.2.1.179 > 10.0.2.2.43196: Flags [S.], seq 857882172, ack 2223550674, win 65160, options [mss 1460,sackOK,TS val 2802762658 ecr 1993309254,nop,wscale 10], length 0
+08:50:01.350088 IP 10.0.2.2.43196 > 10.0.2.1.179: Flags [.], ack 1, win 63, options [nop,nop,TS val 1993309254 ecr 2802762658], length 0
+08:50:01.350187 IP 10.0.2.1.46636 > 10.0.2.2.179: Flags [P.], seq 1:95, ack 95, win 63, options [nop,nop,TS val 1599017410 ecr 4147071068], length 94: BGP
+08:50:01.350206 IP 10.0.2.2.179 > 10.0.2.1.46636: Flags [.], ack 95, win 64, options [nop,nop,TS val 4147071069 ecr 1599017410], length 0
+08:50:01.350238 IP 10.0.2.2.43196 > 10.0.2.1.179: Flags [P.], seq 1:95, ack 1, win 63, options [nop,nop,TS val 1993309255 ecr 2802762658], length 94: BGP
+08:50:01.350240 IP 10.0.2.1.179 > 10.0.2.2.43196: Flags [.], ack 95, win 64, options [nop,nop,TS val 2802762659 ecr 1993309255], length 0
+08:50:01.350272 IP 10.0.2.2.179 > 10.0.2.1.46636: Flags [P.], seq 95:118, ack 95, win 64, options [nop,nop,TS val 4147071069 ecr 1599017410], length 23: BGP
+08:50:01.350434 IP 10.0.2.1.46636 > 10.0.2.2.179: Flags [P.], seq 95:114, ack 118, win 63, options [nop,nop,TS val 1599017411 ecr 4147071069], length 19: BGP
+08:50:01.350666 IP 10.0.2.2.179 > 10.0.2.1.46636: Flags [R.], seq 118, ack 114, win 64, options [nop,nop,TS val 4147071069 ecr 1599017411], length 0
+08:50:01.350892 IP 10.0.2.1.179 > 10.0.2.2.43196: Flags [P.], seq 1:114, ack 95, win 64, options [nop,nop,TS val 2802762659 ecr 1993309255], length 113: BGP
+08:50:01.350907 IP 10.0.2.2.43196 > 10.0.2.1.179: Flags [.], ack 114, win 63, options [nop,nop,TS val 1993309255 ecr 2802762659], length 0
+08:50:01.351398 IP 10.0.2.2.43196 > 10.0.2.1.179: Flags [P.], seq 95:118, ack 114, win 63, options [nop,nop,TS val 1993309256 ecr 2802762659], length 23: BGP
+08:50:01.351553 IP 10.0.2.2.43196 > 10.0.2.1.179: Flags [F.], seq 118, ack 114, win 63, options [nop,nop,TS val 1993309256 ecr 2802762659], length 0
+08:50:01.351897 IP 10.0.2.1.179 > 10.0.2.2.43196: Flags [F.], seq 114, ack 119, win 64, options [nop,nop,TS val 2802762660 ecr 1993309256], length 0
+08:50:01.351908 IP 10.0.2.2.43196 > 10.0.2.1.179: Flags [.], ack 115, win 63, options [nop,nop,TS val 1993309256 ecr 2802762660], length 0

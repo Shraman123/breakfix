@@ -1,0 +1,4 @@
+$ customer check
+curl: (28) Operation timed out after 5003 milliseconds with 0 out of 2000000 bytes received
+200, 0 bytes
+exit 28

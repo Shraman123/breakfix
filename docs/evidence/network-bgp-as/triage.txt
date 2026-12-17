@@ -1,0 +1,9 @@
+[CAUSE] bgp-wrong-as: r2: BGP peer 10.0.2.1 is rejected for an AS number mismatch
+  evidence: state Idle; last notification: OPEN Message Error/Bad Peer AS; r2 expects AS 65011
+  next:     Confirm both AS numbers with the peer and correct remote-as
+[SYMPTOM] timeout: http://10.0.3.2/ fails from client
+  evidence: curl: (28) Connection timed out after 6002 milliseconds
+  next:     See the cause findings
+[SYMPTOM] bgp-down: r1: BGP peer 10.0.2.2 is Idle
+  evidence: Cease/Connection Collision Resolution
+  next:     Check TCP 179 reachability and timers

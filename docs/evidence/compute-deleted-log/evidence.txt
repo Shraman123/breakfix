@@ -1,0 +1,5 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop0       56M   55M  672K  99% /mnt/lab-logs
+du sees: 20K	/mnt/lab-logs
+COMMAND    PID     USER   FD   TYPE DEVICE      SIZE/OFF NLINK NODE NAME
+python3   3099     root    3w   REG    7,0      56623104     0   12 /mnt/lab-logs/app.log (deleted)

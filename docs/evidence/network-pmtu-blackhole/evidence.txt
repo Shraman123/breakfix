@@ -1,0 +1,38 @@
+small page: ok
+PING 10.0.3.2 (10.0.3.2) 1372(1400) bytes of data.
+1380 bytes from 10.0.3.2: icmp_seq=1 ttl=62 time=0.032 ms
+1380 bytes from 10.0.3.2: icmp_seq=2 ttl=62 time=0.058 ms
+
+--- 10.0.3.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1061ms
+rtt min/avg/max/mdev = 0.032/0.045/0.058/0.013 ms
+PING 10.0.3.2 (10.0.3.2) 1373(1401) bytes of data.
+
+--- 10.0.3.2 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1021ms
+
+PING 10.0.3.2 (10.0.3.2) 1472(1500) bytes of data.
+
+--- 10.0.3.2 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1045ms
+
+Chain OUTPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+   59 33984 DROP       1    --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 3 code 4
+08:53:03.894819 IP 10.0.1.2.48840 > 10.0.3.2.80: Flags [S], seq 3907403858, win 64240, options [mss 1460,sackOK,TS val 4138963401 ecr 0,nop,wscale 10], length 0
+08:53:03.894836 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [S.], seq 1593126441, ack 3907403859, win 65160, options [mss 1460,sackOK,TS val 1463630068 ecr 4138963401,nop,wscale 10], length 0
+08:53:03.894853 IP 10.0.1.2.48840 > 10.0.3.2.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 4138963401 ecr 1463630068], length 0
+08:53:03.894911 IP 10.0.1.2.48840 > 10.0.3.2.80: Flags [P.], seq 1:79, ack 1, win 63, options [nop,nop,TS val 4138963401 ecr 1463630068], length 78: HTTP: GET /big.bin HTTP/1.1
+08:53:03.894915 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [.], ack 79, win 64, options [nop,nop,TS val 1463630068 ecr 4138963401], length 0
+08:53:03.895549 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [P.], seq 1:206, ack 79, win 64, options [nop,nop,TS val 1463630069 ecr 4138963401], length 205: HTTP: HTTP/1.0 200 OK
+08:53:03.895572 IP 10.0.1.2.48840 > 10.0.3.2.80: Flags [.], ack 206, win 63, options [nop,nop,TS val 4138963402 ecr 1463630069], length 0
+08:53:03.895650 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [P.], seq 206:7446, ack 79, win 64, options [nop,nop,TS val 1463630069 ecr 4138963402], length 7240: HTTP
+08:53:03.895671 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [P.], seq 7446:14686, ack 79, win 64, options [nop,nop,TS val 1463630069 ecr 4138963402], length 7240: HTTP
+08:53:03.899201 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [.], seq 14686:16134, ack 79, win 64, options [nop,nop,TS val 1463630073 ecr 4138963402], length 1448: HTTP
+08:53:04.108226 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [.], seq 206:1654, ack 79, win 64, options [nop,nop,TS val 1463630282 ecr 4138963402], length 1448: HTTP
+08:53:04.516238 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [.], seq 206:1654, ack 79, win 64, options [nop,nop,TS val 1463630690 ecr 4138963402], length 1448: HTTP
+08:53:05.340253 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [.], seq 206:1654, ack 79, win 64, options [nop,nop,TS val 1463631514 ecr 4138963402], length 1448: HTTP
+08:53:06.108278 IP 10.0.3.2.80 > 10.0.1.2.38338: Flags [.], seq 1730421501:1730422949, ack 2419788431, win 64, options [nop,nop,TS val 3576982680 ecr 1270053089], length 1448: HTTP
+08:53:07.004244 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [.], seq 206:1654, ack 79, win 64, options [nop,nop,TS val 1463633178 ecr 4138963402], length 1448: HTTP
+08:53:08.897516 IP 10.0.1.2.48840 > 10.0.3.2.80: Flags [F.], seq 79, ack 206, win 63, options [nop,nop,TS val 4138968404 ecr 1463630069], length 0
+08:53:08.938229 IP 10.0.3.2.80 > 10.0.1.2.48840: Flags [.], ack 80, win 64, options [nop,nop,TS val 1463635112 ecr 4138968404], length 0

@@ -1,0 +1,9 @@
+[CAUSE] ospf-mtu-mismatch: r1: OSPF neighbour 2.2.2.2 is stuck before Full
+  evidence: state Exchange/- on r1-wan:10.0.2.1
+  next:     Compare interface MTU on both ends; ExStart/Exchange almost always means they differ
+[CAUSE] ospf-mtu-mismatch: r2: OSPF neighbour 1.1.1.1 is stuck before Full
+  evidence: state ExStart/- on r2-wan:10.0.2.2
+  next:     Compare interface MTU on both ends; ExStart/Exchange almost always means they differ
+[SYMPTOM] timeout: http://10.0.3.2/ fails from client
+  evidence: curl: (28) Connection timed out after 6002 milliseconds
+  next:     See the cause findings

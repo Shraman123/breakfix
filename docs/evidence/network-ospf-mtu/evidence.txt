@@ -1,0 +1,39 @@
+## r1
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+2.2.2.2           1 Exchange/-      31.581s            3.420s 10.0.2.2        r1-wan:10.0.2.1                      1     0     0
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+r1-lan@if2       UP             10.0.1.1/24 fe80::5496:66ff:fef7:5ebe/64 
+r1-wan@if2       UP             10.0.2.1/30 fe80::1c48:fdff:fea3:bbb1/64 
+3: r1-wan@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 1e:48:fd:a3:bb:b1 brd ff:ff:ff:ff:ff:ff link-netns r2
+10.0.1.0/24 dev r1-lan proto kernel scope link src 10.0.1.1 
+10.0.2.0/30 dev r1-wan proto kernel scope link src 10.0.2.1 
+## r2
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+1.1.1.1           1 ExStart/-       31.615s            3.387s 10.0.2.1        r2-wan:10.0.2.2                      0     0     0
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+r2-wan@if3       UP             10.0.2.2/30 fe80::e4f9:b9ff:feba:aef6/64 
+r2-lan@if2       UP             10.0.3.1/24 fe80::b0ca:b6ff:fea5:46b7/64 
+2: r2-wan@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1400 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether e6:f9:b9:ba:ae:f6 brd ff:ff:ff:ff:ff:ff link-netns r1
+10.0.2.0/30 dev r2-wan proto kernel scope link src 10.0.2.2 
+10.0.3.0/24 dev r2-lan proto kernel scope link src 10.0.3.1 
+08:51:42.316203 IP 10.0.2.2 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:42.316301 IP 10.0.2.1 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:43.316215 IP 10.0.2.2 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:43.316306 IP 10.0.2.1 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:44.316262 IP 10.0.2.2 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:44.316333 IP 10.0.2.1 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:45.315970 IP 10.0.2.2 > 224.0.0.5: OSPFv2, Database Description, length 32
+08:51:45.316050 IP 10.0.2.1 > 224.0.0.5: OSPFv2, Database Description, length 72
+08:51:45.316186 IP 10.0.2.1 > 224.0.0.5: OSPFv2, LS-Update, length 76
+08:51:45.316218 IP 10.0.2.2 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:45.316330 IP 10.0.2.1 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:46.316265 IP 10.0.2.2 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:46.316345 IP 10.0.2.1 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:47.316275 IP 10.0.2.2 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:47.316364 IP 10.0.2.1 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:48.316282 IP 10.0.2.2 > 224.0.0.5: OSPFv2, Hello, length 48
+08:51:48.316373 IP 10.0.2.1 > 224.0.0.5: OSPFv2, Hello, length 48

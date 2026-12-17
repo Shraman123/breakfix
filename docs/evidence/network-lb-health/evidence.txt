@@ -1,0 +1,9 @@
+# pxname,svname,status,check_status,check_code
+www,FRONTEND,OPEN,,
+app,app1,DOWN,L7STS,404
+app,app2,DOWN,L7STS,404
+app,BACKEND,DOWN,,
+
+direct /healthz: 404
+direct /health: 200
+direct /: 200

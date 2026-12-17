@@ -1,0 +1,3 @@
+[CAUSE] oom-killed: Pod api-9cd6774fb-68qwq is killed for exceeding its memory limit
+  evidence: OOMKilled, exit 137, restarts 2, limit 64Mi
+  next:     Compare real memory use with the limit; fix the growth or raise the limit

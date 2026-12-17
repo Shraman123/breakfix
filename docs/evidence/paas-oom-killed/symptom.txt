@@ -1,0 +1,4 @@
+$ customer check
+wget: can't connect to remote host (10.96.179.143): Connection refused
+command terminated with exit code 1
+exit 1
