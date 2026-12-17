@@ -9,6 +9,6 @@ try:
 except OSError: pass
 time.sleep(600)" & echo $! > /tmp/app.pid; sleep 3; rm $M/app.log; }
 check() { dd if=/dev/zero of=$M/probe bs=1M count=10 status=none; local r=$?; rm -f $M/probe; return $r; }
-evidence() { df -h $M; echo "du sees: $(du -sh $M)"; lsof +L1 $M; }
+evidence() { df -h $M; echo "du sees: $(du -sh $M)"; lsof +L1 | grep -E "COMMAND|$M"; }
 fix() { kill "$(cat /tmp/app.pid)"; sleep 1; }
 cleanup() { kill "$(cat /tmp/app.pid)"; umount $M; rm -f /tmp/logs.img; }

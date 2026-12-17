@@ -26,6 +26,6 @@ setup() { docker build -q -t lab-ipsec "$ROOT/lab/ipsec"; docker network create 
 ike_b() { sed -i "s/ike=.*/ike=$1!/" /tmp/vpn/gw-b/ipsec.conf; docker restart -t 2 gw-b gw-a; sleep 6; }
 break_it() { ike_b $OLD; }                # far end "upgraded" from an old template
 check() { docker exec gw-a ping -c1 -W2 -I 10.1.0.1 10.2.0.1; }
-evidence() { docker exec gw-a ipsec statusall | tail -5; for g in gw-a gw-b; do echo "## $g"; docker ps -a --filter name=$g --format "{{.Status}}"; docker logs --tail 40 $g 2>&1 | grep -iE 'proposal|NO_PROP|retransmit|error' | tail -8; done; }
+evidence() { docker exec gw-a ipsec statusall | tail -5; for g in gw-a gw-b; do echo "## $g"; docker logs --since "$(docker inspect -f '{{.State.StartedAt}}' $g)" $g 2>&1 | grep -vE 'loading|loaded|plugin' | tail -45; done; }
 fix() { ike_b $GOOD; }
 cleanup() { docker rm -f gw-a gw-b; docker network rm vpn; rm -rf /tmp/vpn; }
