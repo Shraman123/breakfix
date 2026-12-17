@@ -11,7 +11,7 @@ run_one() (
   export OUT=$ROOT/out/$1; rm -rf "$OUT"; mkdir -p "$OUT"
   trap 'cleanup >/dev/null 2>&1' EXIT
   t() { python3 -m triage "${TRIAGE[@]}" "$@"; }
-  causes() { t --json | python3 -c 'import json,sys; print(",".join(f["code"] for f in json.load(sys.stdin) if f["level"]=="cause"))'; }
+  causes() { t --json | python3 -c 'import json,sys; print(",".join(sorted({f["code"] for f in json.load(sys.stdin) if f["level"]=="cause"})))'; }
   until_ok() { for _ in $(seq 45); do check >/dev/null 2>&1 && return 0; sleep 2; done; return 1; }
   # broken = the check fails three times in a row
   until_broken() { local n=0; for _ in $(seq 45); do if check >/dev/null 2>&1; then n=0; else n=$((n+1)); fi; [ $n -ge 3 ] && return 0; sleep 1; done; return 1; }

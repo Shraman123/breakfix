@@ -1,6 +1,6 @@
 EXPECT=lb-health-check-mismatch; TRIAGE=(--url http://127.0.0.1:8080/ --haproxy /tmp/haproxy.sock)
 app() { # $1 = path on which this release serves its health page
-  pkill -F /tmp/lbapp.pids 2>/dev/null; rm -f /tmp/lbapp.pids
+  pkill -F /tmp/lbapp.pids 2>/dev/null; rm -f /tmp/lbapp.pids; sleep 1
   cat > /tmp/lbapp.py <<'P'
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer

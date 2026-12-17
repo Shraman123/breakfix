@@ -1,7 +1,7 @@
 EXPECT=fd-exhaustion; TRIAGE=(--url http://127.0.0.1:8090/)
 unit() { # LEAK=1 is the bad release: it never closes the template file
   cat > /tmp/fdapp.py <<'P'
-import os
+import os, traceback  # traceback: loaded early so the error handler needs no new descriptor
 from http.server import BaseHTTPRequestHandler, HTTPServer
 held = []
 class H(BaseHTTPRequestHandler):
