@@ -39,7 +39,7 @@ frr() { # router "config" daemons...
 }
 
 drop_topology() {
-  pkill -F /tmp/lab.pids 2>/dev/null; rm -f /tmp/lab.pids
+  [ -f /tmp/lab.pids ] && xargs -r kill < /tmp/lab.pids 2>/dev/null; rm -f /tmp/lab.pids
   for r in r1 r2; do
     for p in /var/run/frr/$r/*.pid; do [ -f "$p" ] && kill "$(cat "$p")"; done
     rm -rf /etc/frr/$r /var/run/frr/$r

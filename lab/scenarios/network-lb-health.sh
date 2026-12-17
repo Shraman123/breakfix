@@ -1,6 +1,7 @@
 EXPECT=lb-health-check-mismatch; TRIAGE=(--url http://127.0.0.1:8080/ --haproxy /tmp/haproxy.sock)
+touch /tmp/lbapp.pids
 app() { # $1 = path on which this release serves its health page
-  pkill -F /tmp/lbapp.pids 2>/dev/null; rm -f /tmp/lbapp.pids; sleep 1
+  xargs -r kill < /tmp/lbapp.pids 2>/dev/null; rm -f /tmp/lbapp.pids; sleep 1
   cat > /tmp/lbapp.py <<'P'
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -35,4 +36,4 @@ break_it() { app /health; sleep 3; }      # new release renamed the endpoint
 check() { curl -sS -f -m 3 http://127.0.0.1:8080/; }
 evidence() { echo 'show stat' | socat - UNIX:/tmp/haproxy.sock | cut -d, -f1,2,18,37,38; for p in /healthz /health /; do echo "direct $p: $(curl -s -o /dev/null -w '%{http_code}' 127.0.0.1:8081$p)"; done; }
 fix() { lb /health; }
-cleanup() { pkill -F /tmp/lbapp.pids; kill "$(cat /tmp/haproxy.pid)"; rm -f /tmp/haproxy.pid /tmp/lbapp.pids; }
+cleanup() { xargs -r kill < /tmp/lbapp.pids; kill "$(cat /tmp/haproxy.pid)"; rm -f /tmp/haproxy.pid /tmp/lbapp.pids; }
